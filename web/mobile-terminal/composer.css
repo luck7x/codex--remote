@@ -1,0 +1,126 @@
+/* ttyd-mobile-composer:style */
+.ttyd-mobile-console {
+  display: none;
+}
+
+@media (max-width: 720px), (any-pointer: coarse) and (max-width: 1200px) {
+  :root {
+    --ttyd-mobile-console-height: 104px;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    box-sizing: border-box;
+    padding-bottom: calc(var(--ttyd-mobile-console-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ttyd-mobile-console {
+    position: fixed;
+    z-index: 10000;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--ttyd-mobile-console-height);
+    grid-template-rows: 38px auto;
+    gap: 5px;
+    padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid #3f4652;
+    color: #e5e7eb;
+    background: #15191f;
+    color-scheme: dark;
+  }
+
+  .ttyd-mobile-console__shortcuts {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ttyd-mobile-console__shortcuts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ttyd-mobile-console__key,
+  .ttyd-mobile-console__submit {
+    height: 34px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border: 1px solid #454d59;
+    border-radius: 7px;
+    color: #d7dce4;
+    background: #252b34;
+    font: 600 12px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ttyd-mobile-console__key:active,
+  .ttyd-mobile-console__submit:active {
+    color: #ffffff;
+    background: #3b4350;
+  }
+
+  .ttyd-mobile-console__composer-row {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ttyd-mobile-console__input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border: 1px solid #596273;
+    border-radius: 8px;
+    outline: 0;
+    color: #f9fafb;
+    background: #0f1318;
+    font: 16px/1.3 system-ui, sans-serif;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .ttyd-mobile-console__input:focus {
+    border-color: #7aa2f7;
+    box-shadow: 0 0 0 1px #7aa2f7;
+  }
+
+  .ttyd-mobile-console__submit {
+    min-width: 58px;
+    height: 40px;
+    color: #ffffff;
+    background: #315aa6;
+  }
+
+  .ttyd-mobile-console__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
